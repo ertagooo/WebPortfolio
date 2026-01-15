@@ -1,0 +1,269 @@
+/* ----------------------------
+   General Styles
+----------------------------- */
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  color: #5C4033;
+}
+
+/* ----------------------------
+   Navbar
+----------------------------- */
+.navbar {
+  width: 100%;
+  background-color: #B08A5A;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.nav-logo {
+  color: #FFF;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: #FFF;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ----------------------------
+   Sections
+----------------------------- */
+section {
+  min-height: 100vh;
+  padding: 100px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Landing Section */
+#landing {
+  background-color: #FFF3E6;
+  text-align: center;
+}
+
+#landing h1 {
+  font-size: 48px;
+  color: #765C3D;
+  margin-bottom: 10px;
+}
+
+#landing h2 {
+  font-size: 32px;
+  color: #B08A5A;
+  margin-bottom: 20px;
+}
+
+#landing p {
+  font-size: 20px;
+}
+
+/* ----------------------------
+   Projects Section
+----------------------------- */
+#projects {
+  background-color: #FAD7A0;
+  text-align: center;
+}
+
+.projects-wrapper h2 {
+  font-size: 36px;
+  color: #765C3D;
+}
+
+.projects-wrapper p {
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.project-card {
+  background-color: #FFF;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card h3 {
+  margin-bottom: 10px;
+  color: #B08A5A;
+}
+
+.project-card p {
+  font-size: 16px;
+}
+
+.project-card.placeholder {
+  border: 2px dashed #B08A5A;
+  color: inherit;
+}
+
+.project-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* ----------------------------
+   Tools Section
+----------------------------- */
+#tools {
+  background-color: #F5CBA7;
+  text-align: center;
+}
+
+#tools h2 {
+  font-size: 36px;
+  color: #765C3D;
+}
+
+.tools-list {
+  list-style-type: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.tools-list li {
+  background-color: #FFF;
+  padding: 10px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ----------------------------
+   Contact Section
+----------------------------- */
+#contact {
+  background-color: #FFF3E6;
+  text-align: center;
+}
+
+.contact-wrapper {
+  width: 100%;
+  max-width: 500px;
+}
+
+.contact-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.contact-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.contact-input,
+.contact-textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #C9A67D;
+}
+
+.contact-submit-btn {
+  background-color: #B08A5A;
+  color: #FFF;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  float: right;
+}
+
+.contact-submit-btn:hover {
+  background-color: #9A7448;
+}
+
+/* ----------------------------
+   Responsive
+----------------------------- */
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background-color: #B08A5A;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    padding: 10px 0;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .nav-toggle {
+    display: block;
+    color: #FFF;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .tools-list {
+    flex-direction: column;
+  }
+  #landing h1 {
+    font-size: 32px;
+  }
+  #landing h2 {
+    font-size: 24px;
+  }
+  #landing p {
+    font-size: 16px;
+  }
+}
