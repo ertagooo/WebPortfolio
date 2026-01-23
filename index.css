@@ -1,4 +1,12 @@
 /* ----------------------------
+   Global Fix (IMPORTANT)
+----------------------------- */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* ----------------------------
    General Styles
 ----------------------------- */
 body {
@@ -7,6 +15,13 @@ body {
   padding: 0;
   scroll-behavior: smooth;
   color: #5C4033;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 /* ----------------------------
@@ -53,6 +68,7 @@ body {
   display: none;
   font-size: 28px;
   cursor: pointer;
+  color: #FFF;
 }
 
 /* ----------------------------
@@ -67,7 +83,9 @@ section {
   justify-content: center;
 }
 
-/* Landing Section */
+/* ----------------------------
+   Landing Section
+----------------------------- */
 #landing {
   background-color: #FFF3E6;
   text-align: center;
@@ -231,22 +249,30 @@ section {
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .nav-links {
     display: none;
     flex-direction: column;
     background-color: #B08A5A;
     position: absolute;
     top: 60px;
-    right: 0;
-    width: 200px;
+    left: 0;
+    width: 100%;
+    max-width: 100vw;
     padding: 10px 0;
   }
+
   .nav-links.active {
     display: flex;
   }
+
+  .nav-links li {
+    text-align: center;
+    padding: 10px 0;
+  }
+
   .nav-toggle {
     display: block;
-    color: #FFF;
   }
 }
 
@@ -254,15 +280,19 @@ section {
   .projects-grid {
     grid-template-columns: 1fr;
   }
+
   .tools-list {
     flex-direction: column;
   }
+
   #landing h1 {
     font-size: 32px;
   }
+
   #landing h2 {
     font-size: 24px;
   }
+
   #landing p {
     font-size: 16px;
   }
